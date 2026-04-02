@@ -1,0 +1,117 @@
+/* ====================================================
+   KidToy Land - Page Transition Animations
+   Hiệu ứng chuyển trang fade + slide mượt mà
+   ==================================================== */
+
+/* ==================== LOADING OVERLAY ==================== */
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--bg-main, #fffdf7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.35s ease;
+    pointer-events: all;
+}
+
+.page-loader.loader-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---- Spinner ---- */
+.loader-spinner {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 5px solid #ffe0ef;
+    border-top-color: var(--primary, #ff6b9d);
+    animation: loaderSpin 0.75s linear infinite;
+    margin-bottom: 18px;
+}
+
+@keyframes loaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+.loader-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-gray, #636e72);
+    letter-spacing: 0.3px;
+}
+
+.loader-emoji {
+    font-size: 1.4rem;
+    animation: loaderBounce 0.8s ease infinite alternate;
+    margin-bottom: 6px;
+}
+
+@keyframes loaderBounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+}
+
+/* ==================== PAGE BODY TRANSITIONS ==================== */
+
+/* Trạng thái ban đầu: trang mới vào — slide + fade in */
+body.page-enter {
+    animation: pageSlideIn 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Trạng thái ra — fade out + slide nhẹ sang trái */
+body.page-exit {
+    animation: pageFadeOut 0.32s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+    pointer-events: none; /* Chặn click trong khi đang thoát */
+}
+
+/* ==================== KEYFRAMES ==================== */
+
+/* Trang mới: slide từ phải + fade in */
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Trang cũ: fade out + slide nhẹ sang trái */
+@keyframes pageFadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+}
+
+/* ==================== PREFERS-REDUCED-MOTION ==================== */
+/* Tôn trọng người dùng tắt hiệu ứng */
+@media (prefers-reduced-motion: reduce) {
+    body.page-enter,
+    body.page-exit {
+        animation: none !important;
+    }
+
+    .page-loader {
+        transition: none !important;
+    }
+
+    .loader-spinner {
+        animation: none !important;
+    }
+
+    .loader-emoji {
+        animation: none !important;
+    }
+}

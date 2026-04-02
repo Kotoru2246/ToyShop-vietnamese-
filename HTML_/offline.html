@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngoại tuyến - KidToy Land</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: #fffdf7;
+            color: #2d3436;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .offline-wrap {
+            max-width: 420px;
+        }
+        .offline-icon {
+            font-size: 5rem;
+            margin-bottom: 16px;
+            animation: wiggle 1.5s ease infinite;
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-6deg); }
+            75% { transform: rotate(6deg); }
+        }
+        .offline-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+        .offline-desc {
+            font-size: 1rem;
+            color: #636e72;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        .offline-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(255,107,157,0.3);
+        }
+        .offline-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,157,0.4);
+        }
+        .offline-hint {
+            margin-top: 18px;
+            font-size: 0.84rem;
+            color: #b2bec3;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-wrap">
+        <div class="offline-icon">🧸📡</div>
+        <h1 class="offline-title">Ôi! Mất kết nối rồi</h1>
+        <p class="offline-desc">
+            Hiện tại bạn đang không có kết nối internet.<br>
+            Hãy kiểm tra lại mạng và thử tải lại trang nhé!
+        </p>
+        <button class="offline-btn" onclick="window.location.reload()">
+            🔄 Thử lại
+        </button>
+        <p class="offline-hint">
+            Một số trang đã lưu sẵn có thể xem được khi ngoại tuyến.
+        </p>
+    </div>
+</body>
+</html>

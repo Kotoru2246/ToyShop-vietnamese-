@@ -1,0 +1,508 @@
+/* ====================================================
+   KidToy Land - Checkout Page CSS
+   ==================================================== */
+
+/* ==================== TITLE ==================== */
+.co-title {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 28px 0 20px;
+}
+
+/* ==================== EMPTY STATE ==================== */
+.co-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+.co-empty-icon {
+    font-size: 4rem;
+    margin-bottom: 14px;
+}
+.co-empty-text {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 20px;
+}
+
+/* ==================== TWO-COLUMN LAYOUT ==================== */
+.co-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 28px;
+    align-items: start;
+    margin-bottom: 48px;
+}
+
+@media (max-width: 900px) {
+    .co-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== SECTION TITLES ==================== */
+.co-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+/* ==================== LEFT: ITEM LIST ==================== */
+.co-left {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--border);
+}
+
+.co-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.co-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.co-item-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--blue-light);
+    flex-shrink: 0;
+}
+
+.co-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.co-item-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.co-item-price {
+    font-size: 0.88rem;
+    color: var(--text-gray);
+    margin-bottom: 4px;
+}
+
+.co-price-original {
+    text-decoration: line-through;
+    color: var(--text-light);
+    margin-right: 6px;
+}
+
+.co-price-sale {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.co-item-qty {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.co-item-total {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--primary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ==================== RIGHT: SUMMARY BOX ==================== */
+.co-right {
+    position: sticky;
+    top: 80px;
+}
+
+.co-summary-box {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.co-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.co-discount-row {
+    color: var(--green, #51cf66);
+}
+
+.co-discount-val {
+    color: var(--green, #51cf66);
+}
+
+.co-summary-divider {
+    border: none;
+    border-top: 1.5px dashed var(--border);
+    margin: 4px 0;
+}
+
+.co-total-row {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.co-total-val {
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+/* ==================== COUPON ==================== */
+.co-coupon-wrap {
+    background: #fdf7ff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1.5px dashed var(--purple, #b197fc);
+}
+
+.co-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.co-coupon-row {
+    display: flex;
+    gap: 8px;
+}
+
+.co-coupon-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: border-color 0.2s;
+    background: #fff;
+}
+
+.co-coupon-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.co-coupon-input:disabled {
+    background: #f5f5f5;
+    color: var(--text-gray);
+}
+
+.co-btn-coupon {
+    padding: 8px 16px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+}
+
+.co-btn-coupon:hover:not(:disabled) {
+    background: #e05585;
+    transform: translateY(-1px);
+}
+
+.co-btn-coupon:disabled {
+    background: var(--green, #51cf66);
+    cursor: default;
+}
+
+.co-coupon-msg {
+    font-size: 0.82rem;
+    margin-top: 6px;
+    min-height: 16px;
+    font-weight: 600;
+}
+
+.co-coupon-msg.success { color: #2b9348; }
+.co-coupon-msg.error   { color: var(--red, #ff6b6b); }
+
+/* ==================== BUTTONS ==================== */
+.co-btn-checkout {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff6b9d, #ff8e53);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    box-shadow: 0 4px 14px rgba(255, 107, 157, 0.35);
+}
+
+.co-btn-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.45);
+}
+
+.co-btn-continue {
+    display: block;
+    text-align: center;
+    margin-top: 4px;
+    font-size: 0.88rem;
+    color: var(--text-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.co-btn-continue:hover {
+    color: var(--primary);
+}
+
+/* ==================== ALERT ==================== */
+.co-alert {
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: pre-wrap;
+}
+
+.co-alert-error {
+    background: var(--red-light, #ffe3e3);
+    color: #c0392b;
+    border: 1px solid #ffb3b3;
+}
+
+.co-alert-info {
+    background: var(--blue-light, #d0ebff);
+    color: #1a6fad;
+    border: 1px solid #a5d0f5;
+}
+
+/* ==================== RECEIPT ==================== */
+.co-receipt {
+    max-width: 600px;
+    margin: 0 auto 60px;
+}
+
+.co-receipt-box {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--green-light, #d3f9d8);
+    text-align: center;
+}
+
+.co-receipt-icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+.co-receipt-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #2b9348;
+    margin-bottom: 20px;
+}
+
+/* Receipt items */
+.receipt-meta {
+    background: #f8fffe;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+    text-align: left;
+    font-size: 0.88rem;
+    color: var(--text-gray);
+    border: 1px solid var(--green-light);
+}
+
+.receipt-logo {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.receipt-meta p {
+    margin: 3px 0;
+}
+
+.receipt-meta code {
+    background: #e8f5e9;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.receipt-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.receipt-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: #fafafa;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.receipt-row img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.receipt-row-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.receipt-row-name {
+    display: block;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.receipt-row-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    margin-top: 3px;
+}
+
+.receipt-row-total {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* Receipt summary */
+.receipt-summary {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.receipt-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    padding: 4px 0;
+}
+
+.receipt-summary-row.discount strong {
+    color: var(--green, #51cf66);
+}
+
+.receipt-summary-divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 8px 0;
+}
+
+.receipt-summary-row.total {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.receipt-total {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+.receipt-thanks {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.co-receipt-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.co-btn-print {
+    padding: 14px 20px;
+    background: #f0f0f0;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.co-btn-print:hover {
+    background: #e0e0e0;
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .header, .footer, .co-receipt-actions, .co-btn-checkout { display: none !important; }
+    .co-receipt-box { box-shadow: none; border: 1px solid #ccc; padding: 16px; }
+}

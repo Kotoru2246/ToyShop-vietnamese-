@@ -1,0 +1,339 @@
+/* ====================================================
+   KidToy Land - Auth (Login / Register) CSS
+   Dùng chung cho tất cả các trang
+   ==================================================== */
+
+/* ==================== NÚT AUTH TRÊN HEADER ==================== */
+
+/* Wrapper chứa nút đăng nhập hoặc thông tin user */
+.auth-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+/* Nút "Đăng nhập" khi chưa đăng nhập */
+.btn-login {
+    padding: 8px 20px;
+    border: 2px solid var(--primary, #ff6b9d);
+    border-radius: 22px;
+    background: transparent;
+    color: var(--primary, #ff6b9d);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+}
+
+.btn-login:hover {
+    background: var(--primary, #ff6b9d);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(255, 107, 157, .35);
+}
+
+/* Thông tin user khi đã đăng nhập */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary, #ff6b9d), var(--secondary, #4ecdc4));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.user-greeting {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark, #2d3436);
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Nút "Đăng xuất" */
+.btn-logout {
+    padding: 6px 14px;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-gray, #636e72);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+}
+
+.btn-logout:hover {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+    background: #fff3f3;
+}
+
+/* ==================== OVERLAY ==================== */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.auth-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==================== MODAL ==================== */
+.auth-modal {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    position: relative;
+    transform: scale(0.88) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.auth-overlay.active .auth-modal {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Dải màu trang trí phía trên modal */
+.auth-modal-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #ff6b9d, #4ecdc4, #ffe066, #ff6b9d);
+    background-size: 200% 100%;
+    animation: authBarShift 3s linear infinite;
+}
+
+@keyframes authBarShift {
+    0%   { background-position: 0% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Nội dung modal */
+.auth-modal-body {
+    padding: 32px 36px 36px;
+}
+
+/* Tiêu đề modal */
+.auth-modal-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2d3436;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.auth-modal-sub {
+    font-size: 0.88rem;
+    color: #636e72;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* Nút đóng (X) */
+.auth-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #f3f3f3;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #636e72;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    z-index: 1;
+}
+
+.auth-close:hover {
+    background: #ffe0ef;
+    color: #ff6b9d;
+    transform: rotate(90deg);
+}
+
+/* ==================== FORM ==================== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Nhóm input */
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.auth-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2d3436;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.auth-input {
+    padding: 11px 15px;
+    border: 2px solid #e8eaed;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    background: #fafafa;
+    color: #2d3436;
+}
+
+.auth-input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, .15);
+    background: #fff;
+}
+
+.auth-input.error {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, .12);
+}
+
+/* Thông báo lỗi inline */
+.auth-error-msg {
+    font-size: 0.78rem;
+    color: #c0392b;
+    font-weight: 500;
+    min-height: 0;
+    display: none;
+}
+
+.auth-error-msg.show {
+    display: block;
+}
+
+/* Thông báo lỗi tổng (trên nút submit) */
+.auth-alert {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+    animation: alertPop 0.3s ease;
+}
+
+@keyframes alertPop {
+    from { transform: scale(0.95); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.auth-alert.error {
+    background: #ffe3e3;
+    color: #c0392b;
+    border: 1px solid #ffb3b3;
+    display: block;
+}
+
+.auth-alert.success {
+    background: #d3f9d8;
+    color: #2b9348;
+    border: 1px solid #8ce99a;
+    display: block;
+}
+
+/* Nút submit chính */
+.auth-submit {
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff6b9d, #ff8e53);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, opacity 0.2s;
+    margin-top: 4px;
+    letter-spacing: .3px;
+}
+
+.auth-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, .4);
+}
+
+.auth-submit:active {
+    transform: scale(0.97);
+}
+
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Link chuyển đổi form */
+.auth-switch {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #636e72;
+    margin-top: 6px;
+}
+
+.auth-switch a {
+    color: #ff6b9d;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* ==================== HIỂN THỊ/ẨN FORM ==================== */
+#authLoginForm  { display: flex; }
+#authRegForm    { display: none; }
+
+.auth-modal.show-register #authLoginForm  { display: none; }
+.auth-modal.show-register #authRegForm    { display: flex; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 480px) {
+    .auth-modal-body  { padding: 24px 20px 28px; }
+    .auth-modal-title { font-size: 1.25rem; }
+    .user-greeting    { display: none; }
+}

@@ -1,0 +1,498 @@
+/* ====================================================
+   KidToy Land - Product Detail Page CSS
+   ==================================================== */
+
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink:          #ff6b9d;
+    --pink-light:    #ffe0ef;
+    --yellow:        #ffe066;
+    --yellow-light:  #fff9db;
+    --blue:          #74c0fc;
+    --blue-light:    #d0ebff;
+    --green:         #51cf66;
+    --green-light:   #d3f9d8;
+    --orange:        #ffa94d;
+    --orange-light:  #fff3e0;
+    --red:           #ff6b6b;
+    --red-light:     #ffe3e3;
+    --purple:        #b197fc;
+    --purple-light:  #e5dbff;
+
+    --primary:       #ff6b9d;
+    --secondary:     #4ecdc4;
+    --bg-main:       #fffdf7;
+    --bg-white:      #ffffff;
+    --text-dark:     #2d3436;
+    --text-gray:     #636e72;
+    --text-light:    #b2bec3;
+    --border:        #e8eaed;
+
+    --shadow-sm:  0 2px 8px rgba(0,0,0,.07);
+    --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+    --shadow-lg:  0 8px 32px rgba(0,0,0,.13);
+
+    --radius-sm:  8px;
+    --radius-md:  14px;
+    --radius-lg:  22px;
+    --radius-full: 50%;
+}
+
+html  { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a    { text-decoration: none; color: inherit; }
+ul   { list-style: none; }
+img  { max-width: 100%; display: block; }
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+    background: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.logo-icon      { font-size: 1.8rem; }
+.logo-highlight { color: var(--primary); }
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.breadcrumb a:hover  { color: var(--primary); }
+.breadcrumb .active  { color: var(--primary); font-weight: 600; }
+
+/* ==================== MAIN ==================== */
+.main {
+    flex: 1;
+    padding: 32px 20px 60px;
+}
+
+/* ==================== CHI TIẾT SẢN PHẨM ==================== */
+.detail-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--border);
+    padding: 32px;
+    margin-bottom: 50px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Cột ảnh (trái) --- */
+.detail-image-col {
+    position: relative;
+}
+
+.detail-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+}
+
+.badge {
+    padding: 4px 14px;
+    border-radius: var(--radius-lg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    display: inline-block;
+}
+
+.badge-hot  { background: var(--primary); }
+.badge-new  { background: var(--green); }
+
+.detail-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--blue-light);
+    transition: transform 0.4s ease;
+}
+
+.detail-image:hover {
+    transform: scale(1.03);
+}
+
+/* --- Cột thông tin (phải) --- */
+.detail-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-category {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-weight: 600;
+    background: var(--blue-light);
+    padding: 4px 14px;
+    border-radius: var(--radius-lg);
+    display: inline-block;
+    width: fit-content;
+}
+
+.detail-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.3;
+}
+
+.detail-price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.detail-status {
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+}
+
+.status-con_hang   { background: var(--green-light);  color: #2b9348; }
+.status-het_hang   { background: var(--red-light);    color: #c0392b; }
+.status-dang_giao  { background: var(--yellow-light); color: #d68910; }
+
+.detail-desc-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 8px;
+}
+
+.detail-desc {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.75;
+}
+
+/* --- Nút hành động --- */
+.detail-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-cart {
+    padding: 14px 32px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--secondary), var(--blue));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    letter-spacing: .3px;
+}
+
+.btn-cart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(78, 205, 196, .4);
+}
+
+.btn-cart:active {
+    transform: scale(0.97);
+}
+
+.btn-cart:disabled {
+    background: var(--border);
+    color: var(--text-light);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-back {
+    padding: 14px 28px;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-back:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ==================== KHÔNG TÌM THẤY ==================== */
+.not-found {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.nf-icon {
+    font-size: 5rem;
+    margin-bottom: 16px;
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+}
+
+.not-found h2 {
+    font-size: 1.6rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.not-found p {
+    color: var(--text-gray);
+    margin-bottom: 28px;
+}
+
+.btn-back-main {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-lg);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.btn-back-main:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ==================== SẢN PHẨM LIÊN QUAN ==================== */
+.related-section {
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.related-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* Card liên quan - tái sử dụng style từ trang products */
+.related-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+}
+
+.related-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--secondary);
+}
+
+.related-card .rc-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 2;
+}
+
+.related-card .rc-img-wrap {
+    overflow: hidden;
+    height: 180px;
+}
+
+.related-card .rc-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: var(--blue-light);
+    transition: transform 0.4s ease;
+}
+
+.related-card:hover .rc-image {
+    transform: scale(1.06);
+}
+
+.related-card .rc-body {
+    padding: 12px 14px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.related-card .rc-category {
+    font-size: 0.72rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-weight: 600;
+}
+
+.related-card .rc-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+    flex: 1;
+}
+
+.related-card .rc-price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.related-card .rc-link {
+    margin-top: auto;
+    padding: 9px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--secondary), var(--blue));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-align: center;
+    display: block;
+}
+
+.related-card .rc-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(78, 205, 196, .4);
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background: #2d3436;
+    color: #b2bec3;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .related-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .detail-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .detail-image { height: 300px; }
+
+    .detail-name { font-size: 1.4rem; }
+    .detail-price { font-size: 1.3rem; }
+
+    .related-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .header-inner { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+    .detail-wrap { padding: 16px; }
+
+    .detail-image { height: 240px; }
+
+    .detail-actions {
+        flex-direction: column;
+    }
+
+    .btn-cart, .btn-back {
+        width: 100%;
+        text-align: center;
+    }
+
+    .related-grid { grid-template-columns: 1fr; max-width: 380px; margin-left: auto; margin-right: auto; }
+}

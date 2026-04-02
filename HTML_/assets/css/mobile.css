@@ -1,0 +1,502 @@
+/* ====================================================
+   KidToy Land - Mobile Responsive CSS
+   Tối ưu trải nghiệm điện thoại:
+   - Bottom navigation bar
+   - Touch-friendly interactions
+   - Safe area (iPhone notch/home bar)
+   - Form 16px (ngăn iOS tự zoom)
+   - Layout cải tiến cho màn hình nhỏ
+   ==================================================== */
+
+/* ==================== GLOBAL TOUCH IMPROVEMENTS ==================== */
+
+/* Xóa tap highlight mặc định của trình duyệt */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Xóa 300ms tap delay trên nút và link */
+a,
+button,
+label,
+input[type="submit"],
+input[type="button"],
+[role="button"] {
+    touch-action: manipulation;
+}
+
+/* ==================== BOTTOM NAVIGATION BAR ==================== */
+/* Hiển thị bar điều hướng cố định ở dưới cùng màn hình trên mobile */
+
+.mob-bottomnav {
+    display: none; /* Ẩn mặc định — mobile.js sẽ thêm vào DOM */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 8000;
+    background: #ffffff;
+    border-top: 1.5px solid #f0f2f5;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    /* Safe area iPhone */
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Hàng chứa 4 nút */
+.mob-bottomnav-inner {
+    display: flex;
+    align-items: stretch;
+    height: 58px;
+}
+
+/* Mỗi tab */
+.mob-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 4px;
+    text-decoration: none;
+    color: #b2bec3;
+    font-family: inherit;
+    transition: color 0.18s, background 0.18s;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+}
+
+.mob-nav-item:active {
+    background: #fff8fb;
+}
+
+/* Tab đang active */
+.mob-nav-item.active {
+    color: #ff6b9d;
+}
+
+.mob-nav-item.active .mob-nav-icon-wrap,
+.mob-nav-item.active .mob-nav-icon {
+    transform: translateY(-2px);
+}
+
+/* Chỉ báo (indicator dot) phía trên icon khi active */
+.mob-nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 3px;
+    background: #ff6b9d;
+    border-radius: 0 0 4px 4px;
+}
+
+.mob-nav-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.18s;
+}
+
+.mob-nav-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    display: block;
+    transition: transform 0.18s;
+}
+
+.mob-nav-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Badge số lượng trong giỏ hàng trên bottom nav */
+.mob-cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -9px;
+    background: #ff6b9d;
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 800;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 9px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    border: 2px solid #fff;
+    line-height: 1;
+}
+
+/* ==================== BODY PADDING (khi có bottom nav) ==================== */
+/* JS sẽ thêm class này để body không bị che bởi bottom nav */
+
+body.has-bottom-nav {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==================== CHỈ ÁP DỤNG TRÊN MOBILE ==================== */
+@media (max-width: 768px) {
+
+    /* ---- Hiện bottom nav ---- */
+    .mob-bottomnav {
+        display: block;
+    }
+
+    /* ---- Header compact ---- */
+    .header-inner {
+        padding: 10px 14px;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    /* Logo nhỏ hơn */
+    .logo {
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .logo-icon {
+        font-size: 1.5rem;
+    }
+
+    /* Ẩn chữ "Land" trên header để tiết kiệm không gian (tùy chọn) */
+    .logo-text .logo-highlight {
+        display: inline; /* Vẫn hiện vì ngắn */
+    }
+
+    /* Nav desktop ẩn — đã xử lý bởi hamburger ở style.css */
+
+    /* Auth area gọn hơn */
+    .auth-area {
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    /* Username ẩn trên header, chỉ hiện avatar */
+    .user-greeting {
+        display: none;
+    }
+
+    /* Breadcrumb ẩn trên mobile nhỏ */
+    .breadcrumb {
+        display: none;
+    }
+
+    /* ---- Search bar ---- */
+    .search-bar {
+        min-width: 0;
+        flex: 1;
+    }
+
+    /* ---- Hero section compact ---- */
+    .hero {
+        padding: 28px 0 32px;
+    }
+
+    .hero-title {
+        font-size: 1.6rem;
+    }
+
+    .hero-title .highlight {
+        font-size: 1.8rem;
+    }
+
+    .hero-desc {
+        font-size: 0.92rem;
+    }
+
+    /* Nút CTA trong hero lớn hơn để dễ bấm */
+    .btn.btn-primary {
+        padding: 14px 32px;
+        font-size: 1rem;
+        border-radius: 14px;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* ---- Section title nhỏ hơn ---- */
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    /* ---- Category cards: horizontal scroll ---- */
+    .categories-grid {
+        grid-template-columns: none !important;
+        display: flex !important;
+        overflow-x: auto;
+        gap: 12px !important;
+        padding-bottom: 8px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+    }
+
+    .categories-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-card {
+        flex-shrink: 0;
+        width: 110px;
+        min-width: 110px;
+        scroll-snap-align: start;
+        padding: 16px 10px;
+    }
+
+    .category-icon {
+        font-size: 2rem;
+    }
+
+    /* ---- Product grid: 2 cột trên điện thoại ---- */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        max-width: 100% !important;
+        gap: 12px !important;
+    }
+
+    /* Card sản phẩm */
+    .product-card {
+        border-radius: 14px;
+    }
+
+    /* Không dùng hover trên touch — dùng active */
+    .product-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-md);
+    }
+
+    .product-card:active {
+        transform: scale(0.97);
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* ---- About section stack ---- */
+    .about-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* ---- Footer gọn ---- */
+    .footer-inner {
+        grid-template-columns: 1fr !important;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .footer-logo-desc {
+        max-width: 100%;
+    }
+
+    /* ---- Form inputs: 16px ngăn iOS zoom ---- */
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* ---- Cart modal: toàn màn hình ---- */
+    .cart-overlay {
+        align-items: flex-end;
+    }
+
+    .cart-modal {
+        max-height: 88vh;
+        border-radius: 20px 20px 0 0;
+        width: 100%;
+    }
+
+    /* ---- Nút thêm vào giỏ trên card ---- */
+    .btn-add-cart {
+        padding: 10px;
+        font-size: 0.82rem;
+    }
+
+    /* ---- Nút chung: cao tối thiểu 44px (tiêu chuẩn Apple/Google) ---- */
+    .btn,
+    .btn-cart,
+    .btn-back,
+    .btn-primary,
+    .btn-login,
+    .btn-checkout,
+    .auth-submit {
+        min-height: 44px;
+    }
+}
+
+/* ==================== MOBILE NHỎ (≤ 480px) ==================== */
+@media (max-width: 480px) {
+
+    /* Container padding nhỏ hơn */
+    .container {
+        padding: 0 14px;
+    }
+
+    /* Header */
+    .header-inner {
+        padding: 9px 12px;
+    }
+
+    .logo-icon {
+        font-size: 1.3rem;
+    }
+
+    /* Search input ẩn text placeholder ngắn */
+    .search-input::placeholder {
+        font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 20px 0 24px;
+    }
+
+    .hero-title {
+        font-size: 1.35rem;
+    }
+
+    .hero-title .highlight {
+        font-size: 1.5rem;
+    }
+
+    /* ---- Products page toolbar ---- */
+    .toolbar {
+        gap: 10px;
+    }
+
+    .search-wrap,
+    .select-wrap {
+        width: 100%;
+    }
+
+    /* ---- Product grid: vẫn 2 cột nhưng gap nhỏ hơn ---- */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        max-width: 100% !important;
+    }
+
+    /* Ảnh card nhỏ hơn trên màn hình rất nhỏ */
+    .card-img-wrap,
+    .card-image {
+        height: 160px !important;
+    }
+
+    /* ---- Product detail ---- */
+    .detail-wrap {
+        padding: 14px !important;
+    }
+
+    .detail-name {
+        font-size: 1.2rem;
+    }
+
+    .detail-actions {
+        position: fixed;
+        bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+        left: 0;
+        right: 0;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    /* Khi có floating detail bar, thêm padding-bottom để không che content */
+    .detail-wrap {
+        padding-bottom: 90px !important;
+    }
+
+    .btn-cart,
+    .btn-back {
+        width: auto;
+        flex: 1;
+        min-height: 46px;
+        font-size: 0.9rem;
+    }
+
+    /* ---- Checkout form ---- */
+    .co-layout {
+        padding: 0;
+    }
+
+    .co-left,
+    .co-right {
+        border-radius: 14px;
+        padding: 16px;
+    }
+
+    /* ---- Auth modal ---- */
+    .auth-modal {
+        border-radius: 20px 20px 0 0;
+        max-height: 90vh;
+    }
+
+    /* ---- Nút trong modal ---- */
+    .auth-submit {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
+    /* ---- Toast notifications ---- */
+    .db-toast {
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        right: 12px;
+        left: 12px;
+        text-align: center;
+        font-size: 0.85rem;
+    }
+}
+
+/* ==================== ĐIỆN THOẠI NẰM NGANG ==================== */
+@media (max-width: 768px) and (orientation: landscape) {
+
+    /* Bottom nav thấp hơn trong landscape */
+    .mob-bottomnav-inner {
+        height: 48px;
+    }
+
+    body.has-bottom-nav {
+        padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mob-nav-label {
+        font-size: 0.58rem;
+    }
+
+    /* Hero nhỏ trong landscape */
+    .hero {
+        padding: 16px 0 20px;
+    }
+
+    .hero-inner {
+        gap: 20px;
+    }
+}
+
+/* ==================== DESKTOP: ẨN BOTTOM NAV ==================== */
+@media (min-width: 769px) {
+    .mob-bottomnav {
+        display: none !important;
+    }
+
+    body.has-bottom-nav {
+        padding-bottom: 0 !important;
+    }
+}

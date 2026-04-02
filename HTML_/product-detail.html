@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidToy Land - Chi tiết sản phẩm</title>
+    <link rel="stylesheet" href="product-detail.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="transitions.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🧸</span>
+                <span class="logo-text">KidToy <span class="logo-highlight">Land</span></span>
+            </a>
+            <nav class="breadcrumb">
+                <a href="index.html">Trang chủ</a>
+                <span>›</span>
+                <a href="products.html">Sản phẩm</a>
+                <span>›</span>
+                <span class="active" id="breadcrumbName">Chi tiết</span>
+            </nav>
+            <div id="authArea" class="auth-area"></div>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="main container">
+
+        <!-- Khu vực chi tiết sản phẩm (render bởi JS) -->
+        <div id="productDetail">
+            <!-- Sẽ được render bởi product-detail.js -->
+        </div>
+
+        <!-- Trạng thái không tìm thấy -->
+        <div id="notFound" class="not-found" style="display:none;">
+            <div class="nf-icon">😢</div>
+            <h2>Không tìm thấy sản phẩm</h2>
+            <p>Sản phẩm bạn tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+            <a href="products.html" class="btn-back-main">← Quay lại danh sách sản phẩm</a>
+        </div>
+
+        <!-- ==================== SẢN PHẨM LIÊN QUAN ==================== -->
+        <section id="relatedSection" class="related-section" style="display:none;">
+            <h2 class="related-title">🎯 Sản phẩm liên quan</h2>
+            <div id="relatedGrid" class="related-grid">
+                <!-- Render bởi JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 KidToy Land. Tất cả quyền được bảo lưu. | Thiết kế với ❤️ dành cho các bé yêu</p>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="product-detail.js"></script>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div id="authOverlay" class="auth-overlay">
+        <div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <div class="auth-modal-bar"></div>
+            <div class="auth-modal-body">
+                <button id="authClose" class="auth-close" aria-label="Đóng">✕</button>
+
+                <!-- ===== FORM ĐĂNG NHẬP ===== -->
+                <form id="authLoginForm" class="auth-form" novalidate>
+                    <h2 class="auth-modal-title" id="authModalTitle">🔑 Đăng nhập</h2>
+                    <p class="auth-modal-sub">Chào mừng bạn quay lại KidToy Land!</p>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="loginUsername">Username hoặc Email</label>
+                        <input id="loginUsername" name="loginUsername" type="text"
+                               class="auth-input" placeholder="Nhập username hoặc email..."
+                               autocomplete="username" data-err="loginUsernameErr">
+                        <span id="loginUsernameErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="loginPassword">Mật khẩu</label>
+                        <input id="loginPassword" name="loginPassword" type="password"
+                               class="auth-input" placeholder="Nhập mật khẩu..."
+                               autocomplete="current-password" data-err="loginPasswordErr">
+                        <span id="loginPasswordErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div id="loginAlert" class="auth-alert"></div>
+
+                    <button type="submit" class="auth-submit">Đăng nhập</button>
+
+                    <p class="auth-switch">Chưa có tài khoản? <a id="toRegister" href="#">Đăng ký ngay</a></p>
+                </form>
+
+                <!-- ===== FORM ĐĂNG KÝ ===== -->
+                <form id="authRegForm" class="auth-form" novalidate>
+                    <h2 class="auth-modal-title">✨ Đăng ký</h2>
+                    <p class="auth-modal-sub">Tạo tài khoản để trải nghiệm mua sắm tốt hơn!</p>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regUsername">Username</label>
+                        <input id="regUsername" name="regUsername" type="text"
+                               class="auth-input" placeholder="3–20 ký tự, chữ/số/gạch dưới..."
+                               autocomplete="username" data-err="regUsernameErr">
+                        <span id="regUsernameErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regEmail">Email</label>
+                        <input id="regEmail" name="regEmail" type="email"
+                               class="auth-input" placeholder="example@email.com"
+                               autocomplete="email" data-err="regEmailErr">
+                        <span id="regEmailErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regPassword">Mật khẩu</label>
+                        <input id="regPassword" name="regPassword" type="password"
+                               class="auth-input" placeholder="Ít nhất 6 ký tự..."
+                               autocomplete="new-password" data-err="regPasswordErr">
+                        <span id="regPasswordErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regConfirm">Xác nhận mật khẩu</label>
+                        <input id="regConfirm" name="regConfirm" type="password"
+                               class="auth-input" placeholder="Nhập lại mật khẩu..."
+                               autocomplete="new-password" data-err="regConfirmErr">
+                        <span id="regConfirmErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div id="regAlert" class="auth-alert"></div>
+
+                    <button type="submit" class="auth-submit">Đăng ký</button>
+
+                    <p class="auth-switch">Đã có tài khoản? <a id="toLogin" href="#">Đăng nhập</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+
+    <!-- ==================== CART MODAL ==================== -->
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🛒 Giỏ hàng của bạn</h2>
+                <button id="cartClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="cartBody" class="cart-body"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Tổng cộng:</span>
+                    <strong id="cartTotal">0₫</strong>
+                </div>
+                <button id="btnCheckout" class="btn-checkout" disabled>💳 Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RECEIPT MODAL ==================== -->
+    <div id="receiptOverlay" class="cart-overlay">
+        <div class="cart-modal receipt-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🧾 Biên lai thanh toán</h2>
+                <button id="receiptClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="receiptBody" class="receipt-body"></div>
+            <div class="cart-footer">
+                <button id="btnCloseReceipt" class="btn-checkout btn-success">✓ Đóng</button>
+            </div>
+        </div>
+    </div>
+    <script src="transitions.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

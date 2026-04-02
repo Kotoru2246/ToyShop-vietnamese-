@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidToy Land - Cửa hàng đồ chơi trẻ em</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="transitions.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+    <!-- ==================== DASHBOARD (admin only) ==================== -->
+    <div id="dashboardApp" style="display:none"></div>
+
+    <!-- ==================== SITE CONTENT (normal visitors) ==================== -->
+    <div id="siteContent">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="container header-inner">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <span class="logo-icon">🧸</span>
+                <span class="logo-text">KidToy <span class="logo-highlight">Land</span></span>
+            </a>
+
+            <!-- Menu điều hướng -->
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Trang chủ</a></li>
+                    <li><a href="#about" class="nav-link">Giới thiệu</a></li>
+                    <li><a href="products.html" class="nav-link">Sản phẩm</a></li>
+                    <li><a href="#categories" class="nav-link">Danh mục</a></li>
+                    <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+                </ul>
+            </nav>
+
+            <!-- Thanh tìm kiếm - chuyển sang products.html khi tìm -->
+            <div class="search-bar">
+                <input type="text" id="homeSearchInput" class="search-input" placeholder="Tìm đồ chơi...">
+                <button id="homeSearchBtn" class="search-btn">🔍</button>
+            </div>
+
+            <!-- Khu vực đăng nhập / thông tin user -->
+            <div id="authArea" class="auth-area"></div>
+
+            <!-- Hamburger menu cho mobile -->
+            <label class="hamburger" for="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle-input">
+        </div>
+    </header>
+
+    <!-- ==================== BANNER CHÍNH ==================== -->
+    <section id="home" class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <h1 class="hero-title">Khuyến mãi mùa hè <span class="highlight">Giảm đến 50%</span></h1>
+                <p class="hero-desc">Khám phá thế giới đồ chơi đầy màu sắc dành cho bé yêu! Hàng ngàn sản phẩm an toàn, chất lượng cao với giá ưu đãi đặc biệt.</p>
+                <a href="#products" class="btn btn-primary">Mua ngay 🛒</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=600&h=400&fit=crop" alt="Đồ chơi trẻ em nổi bật">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GIỚI THIỆU CỬA HÀNG ==================== -->
+    <section id="about" class="about">
+        <div class="container about-inner">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=500&h=400&fit=crop" alt="Cửa hàng đồ chơi">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">Về KidToy Land</h2>
+                <p>Chào mừng bạn đến với <strong>KidToy Land</strong> – thiên đường đồ chơi dành cho các bé từ 0-12 tuổi! Chúng tôi tự hào mang đến hàng ngàn sản phẩm đồ chơi an toàn, sáng tạo và giáo dục từ các thương hiệu uy tín trên thế giới.</p>
+                <p>Với hơn <strong>10 năm kinh nghiệm</strong>, KidToy Land cam kết mỗi sản phẩm đều đạt tiêu chuẩn an toàn quốc tế, giúp bé vừa chơi vừa học, phát triển toàn diện về trí tuệ và thể chất.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label">Sản phẩm</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50,000+</span>
+                        <span class="stat-label">Khách hàng</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Chi nhánh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DANH MỤC SẢN PHẨM ==================== -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title center">Danh mục sản phẩm</h2>
+            <p class="section-subtitle">Khám phá các loại đồ chơi phù hợp với bé yêu của bạn</p>
+            <!-- Mỗi thẻ danh mục link sang products.html?category=xxx -->
+            <div class="categories-grid">
+                <a href="products.html?category=giao_duc" class="category-card">
+                    <div class="category-icon">📚</div>
+                    <h3>Đồ chơi giáo dục</h3>
+                    <p>Học mà chơi, chơi mà học</p>
+                </a>
+                <a href="products.html?category=van_dong" class="category-card">
+                    <div class="category-icon">⚽</div>
+                    <h3>Đồ chơi vận động</h3>
+                    <p>Năng động, khỏe mạnh</p>
+                </a>
+                <a href="products.html?category=lap_rap" class="category-card">
+                    <div class="category-icon">🧩</div>
+                    <h3>Đồ chơi lắp ráp</h3>
+                    <p>Sáng tạo không giới hạn</p>
+                </a>
+                <a href="products.html?category=dieu_khien" class="category-card">
+                    <div class="category-icon">🚗</div>
+                    <h3>Đồ chơi điều khiển</h3>
+                    <p>Công nghệ cho bé</p>
+                </a>
+                <a href="products.html?category=thu_bong" class="category-card">
+                    <div class="category-icon">🐻</div>
+                    <h3>Thú nhồi bông</h3>
+                    <p>Bạn đồng hành dễ thương</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DANH SÁCH SẢN PHẨM ==================== -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title center">Sản phẩm nổi bật</h2>
+            <p class="section-subtitle">Những món đồ chơi được yêu thích nhất tại KidToy Land</p>
+            <div class="products-grid">
+                <!-- Sản phẩm 1 -->
+                <div class="product-card">
+                    <div class="product-badge">Hot</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=300&h=300&fit=crop" alt="Bộ xếp hình LEGO">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bộ xếp hình LEGO Classic</h3>
+                        <div class="product-price">
+                            <span class="price-current">450.000₫</span>
+                            <span class="price-old">600.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(1)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=300&h=300&fit=crop" alt="Gấu bông teddy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Gấu bông Teddy Bear cao cấp</h3>
+                        <div class="product-price">
+                            <span class="price-current">320.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(2)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 3 -->
+                <div class="product-card">
+                    <div class="product-badge sale">-30%</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300&h=300&fit=crop" alt="Xe điều khiển từ xa">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Xe điều khiển từ xa Monster</h3>
+                        <div class="product-price">
+                            <span class="price-current">550.000₫</span>
+                            <span class="price-old">780.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(3)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&h=300&fit=crop" alt="Bộ đồ chơi bác sĩ">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bộ đồ chơi bác sĩ nhí</h3>
+                        <div class="product-price">
+                            <span class="price-current">280.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(4)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 5 -->
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587654780291-39c9404d7dd0?w=300&h=300&fit=crop" alt="Robot lắp ráp">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Robot lắp ráp thông minh</h3>
+                        <div class="product-price">
+                            <span class="price-current">680.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(5)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 6 -->
+                <div class="product-card">
+                    <div class="product-badge sale">-20%</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596068587619-e4b11c7a3c3e?w=300&h=300&fit=crop" alt="Bộ màu vẽ">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bộ bút màu vẽ 120 chi tiết</h3>
+                        <div class="product-price">
+                            <span class="price-current">195.000₫</span>
+                            <span class="price-old">245.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(6)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1530982011887-3cc11cc85693?w=300&h=300&fit=crop" alt="Đồ chơi nhà bếp">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bộ đồ chơi nhà bếp mini</h3>
+                        <div class="product-price">
+                            <span class="price-current">420.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(7)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm 8 -->
+                <div class="product-card">
+                    <div class="product-badge">Hot</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1551987648-020e7e0da027?w=300&h=300&fit=crop" alt="Búp bê Barbie">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Búp bê thời trang Barbie</h3>
+                        <div class="product-price">
+                            <span class="price-current">350.000₫</span>
+                            <span class="price-old">450.000₫</span>
+                        </div>
+                        <button class="btn btn-cart" onclick="window.addToCart&&window.addToCart(8)">Thêm vào giỏ 🛒</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            <!-- Nút xem toàn bộ sản phẩm -->
+            <div class="view-more-wrap">
+                <a href="products.html" class="btn btn-view-more">Xem tất cả sản phẩm →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NÚT TRỢ GIÚP (FLOATING) ==================== -->
+    <a href="#contact" class="floating-btn" title="Hỗ trợ khách hàng">
+        💬
+        <span class="floating-label">Hỗ trợ</span>
+    </a>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="footer">
+        <div class="container footer-inner">
+            <!-- Cột 1: Thông tin liên hệ -->
+            <div class="footer-col">
+                <h3 class="footer-title">📍 Liên hệ</h3>
+                <ul class="footer-list">
+                    <li>🏠 123 Đường Nguyễn Huệ, Q.1, TP.HCM</li>
+                    <li>📧 contact@kidtoyland.vn</li>
+                    <li>📞 1900 1234 56</li>
+                    <li>⏰ 8:00 - 21:00 (T2 - CN)</li>
+                </ul>
+            </div>
+
+            <!-- Cột 2: Danh sách chi nhánh -->
+            <div class="footer-col">
+                <h3 class="footer-title">🏪 Chi nhánh</h3>
+                <ul class="footer-list">
+                    <li>CN1: 123 Nguyễn Huệ, Q.1, TP.HCM</li>
+                    <li>CN2: 456 Lê Lợi, Q.3, TP.HCM</li>
+                    <li>CN3: 789 Trần Phú, Q. Hà Đông, Hà Nội</li>
+                    <li>CN4: 321 Bạch Đằng, Q. Hải Châu, Đà Nẵng</li>
+                    <li>CN5: 654 Nguyễn Văn Cừ, TP. Cần Thơ</li>
+                </ul>
+            </div>
+
+            <!-- Cột 3: FAQ -->
+            <div class="footer-col">
+                <h3 class="footer-title">❓ Câu hỏi thường gặp</h3>
+                <ul class="footer-list faq">
+                    <li>
+                        <strong>Làm sao để đặt hàng?</strong>
+                        <p>Bạn có thể đặt hàng trực tiếp trên website hoặc gọi hotline 1900 1234 56.</p>
+                    </li>
+                    <li>
+                        <strong>Chính sách đổi trả?</strong>
+                        <p>Đổi trả miễn phí trong vòng 7 ngày nếu sản phẩm bị lỗi.</p>
+                    </li>
+                    <li>
+                        <strong>Phí vận chuyển?</strong>
+                        <p>Miễn phí vận chuyển cho đơn hàng từ 500.000₫.</p>
+                    </li>
+                    <li>
+                        <strong>Sản phẩm có an toàn không?</strong>
+                        <p>Tất cả sản phẩm đều đạt tiêu chuẩn an toàn quốc tế cho trẻ em.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Cột 4: Về chúng tôi -->
+            <div class="footer-col">
+                <h3 class="footer-title">🧸 KidToy Land</h3>
+                <p class="footer-about">Thiên đường đồ chơi dành cho trẻ em. Chúng tôi mang đến niềm vui và sự phát triển toàn diện cho bé yêu của bạn.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" title="Facebook">📘</a>
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="YouTube">🎬</a>
+                    <a href="#" class="social-link" title="TikTok">🎵</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bản quyền -->
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 KidToy Land. Tất cả quyền được bảo lưu. | Thiết kế với ❤️ dành cho các bé yêu</p>
+            </div>
+        </div>
+    </footer>
+
+    </div><!-- /#siteContent -->
+
+    <script src="products-data.js"></script>
+    <!-- Script xử lý tìm kiếm và chuyển trang -->
+    <script src="index.js"></script>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div id="authOverlay" class="auth-overlay">
+        <div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <div class="auth-modal-bar"></div>
+            <div class="auth-modal-body">
+                <button id="authClose" class="auth-close" aria-label="Đóng">✕</button>
+
+                <!-- ===== FORM ĐĂNG NHẬP ===== -->
+                <form id="authLoginForm" class="auth-form" novalidate>
+                    <h2 class="auth-modal-title" id="authModalTitle">🔑 Đăng nhập</h2>
+                    <p class="auth-modal-sub">Chào mừng bạn quay lại KidToy Land!</p>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="loginUsername">Username hoặc Email</label>
+                        <input id="loginUsername" name="loginUsername" type="text"
+                               class="auth-input" placeholder="Nhập username hoặc email..."
+                               autocomplete="username" data-err="loginUsernameErr">
+                        <span id="loginUsernameErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="loginPassword">Mật khẩu</label>
+                        <input id="loginPassword" name="loginPassword" type="password"
+                               class="auth-input" placeholder="Nhập mật khẩu..."
+                               autocomplete="current-password" data-err="loginPasswordErr">
+                        <span id="loginPasswordErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div id="loginAlert" class="auth-alert"></div>
+
+                    <button type="submit" class="auth-submit">Đăng nhập</button>
+
+                    <p class="auth-switch">Chưa có tài khoản? <a id="toRegister" href="#">Đăng ký ngay</a></p>
+                </form>
+
+                <!-- ===== FORM ĐĂNG KÝ ===== -->
+                <form id="authRegForm" class="auth-form" novalidate>
+                    <h2 class="auth-modal-title">✨ Đăng ký</h2>
+                    <p class="auth-modal-sub">Tạo tài khoản để trải nghiệm mua sắm tốt hơn!</p>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regUsername">Username</label>
+                        <input id="regUsername" name="regUsername" type="text"
+                               class="auth-input" placeholder="3–20 ký tự, chữ/số/gạch dưới..."
+                               autocomplete="username" data-err="regUsernameErr">
+                        <span id="regUsernameErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regEmail">Email</label>
+                        <input id="regEmail" name="regEmail" type="email"
+                               class="auth-input" placeholder="example@email.com"
+                               autocomplete="email" data-err="regEmailErr">
+                        <span id="regEmailErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regPassword">Mật khẩu</label>
+                        <input id="regPassword" name="regPassword" type="password"
+                               class="auth-input" placeholder="Ít nhất 6 ký tự..."
+                               autocomplete="new-password" data-err="regPasswordErr">
+                        <span id="regPasswordErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regConfirm">Xác nhận mật khẩu</label>
+                        <input id="regConfirm" name="regConfirm" type="password"
+                               class="auth-input" placeholder="Nhập lại mật khẩu..."
+                               autocomplete="new-password" data-err="regConfirmErr">
+                        <span id="regConfirmErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div id="regAlert" class="auth-alert"></div>
+
+                    <button type="submit" class="auth-submit">Đăng ký</button>
+
+                    <p class="auth-switch">Đã có tài khoản? <a id="toLogin" href="#">Đăng nhập</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="dashboard.js"></script>
+
+    <!-- ==================== CART MODAL ==================== -->
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🛒 Giỏ hàng của bạn</h2>
+                <button id="cartClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="cartBody" class="cart-body"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Tổng cộng:</span>
+                    <strong id="cartTotal">0₫</strong>
+                </div>
+                <button id="btnCheckout" class="btn-checkout" disabled>💳 Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RECEIPT MODAL ==================== -->
+    <div id="receiptOverlay" class="cart-overlay">
+        <div class="cart-modal receipt-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🧾 Biên lai thanh toán</h2>
+                <button id="receiptClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="receiptBody" class="receipt-body"></div>
+            <div class="cart-footer">
+                <button id="btnCloseReceipt" class="btn-checkout btn-success">✓ Đóng</button>
+            </div>
+        </div>
+    </div>
+    <script src="transitions.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

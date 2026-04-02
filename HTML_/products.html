@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidToy Land - Danh sách sản phẩm</title>
+    <link rel="stylesheet" href="products.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="transitions.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🧸</span>
+                <span class="logo-text">KidToy <span class="logo-highlight">Land</span></span>
+            </a>
+            <nav class="breadcrumb">
+                <a href="index.html">Trang chủ</a>
+                <span>›</span>
+                <span class="active">Sản phẩm</span>
+            </nav>
+            <div id="authArea" class="auth-area"></div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main container">
+
+        <!-- Tiêu đề trang -->
+        <div class="page-header">
+            <h1 class="page-title">🎁 Danh sách sản phẩm</h1>
+            <p class="page-subtitle">Khám phá hàng ngàn đồ chơi dành cho bé yêu</p>
+        </div>
+
+        <!-- Nút quản lý (chỉ hiển khi đăng nhập với tài khoản admin) -->
+        <div id="adminControls" class="admin-controls-wrap"></div>
+
+        <!-- ==================== THANH CÔNG CỤ ==================== -->
+        <div class="toolbar">
+            <!-- Tìm kiếm -->
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Tìm tên sản phẩm..."
+                    autocomplete="off"
+                >
+                <!-- Nút xóa text tìm kiếm -->
+                <button id="clearSearch" class="clear-btn" title="Xóa">✕</button>
+            </div>
+
+            <!-- Lọc theo danh mục -->
+            <div class="select-wrap">
+                <label for="categoryFilter" class="select-label">📂 Danh mục</label>
+                <select id="categoryFilter" class="select-input">
+                    <option value="">Tất cả danh mục</option>
+                    <option value="giao_duc">📚 Giáo dục</option>
+                    <option value="van_dong">⚽ Vận động</option>
+                    <option value="lap_rap">🧩 Lắp ráp</option>
+                    <option value="dieu_khien">🚗 Điều khiển</option>
+                    <option value="thu_bong">🐻 Thú bông</option>
+                </select>
+            </div>
+
+            <!-- Sắp xếp -->
+            <div class="select-wrap">
+                <label for="sortSelect" class="select-label">⬆️ Sắp xếp</label>
+                <select id="sortSelect" class="select-input">
+                    <option value="default">Mặc định</option>
+                    <option value="price_asc">Giá tăng dần</option>
+                    <option value="price_desc">Giá giảm dần</option>
+                    <option value="newest">Mới nhất</option>
+                    <option value="popular">Thịnh hành</option>
+                </select>
+            </div>
+
+            <!-- Nút reset bộ lọc -->
+            <button id="resetFilters" class="btn-reset" title="Xóa bộ lọc">🔄 Đặt lại</button>
+        </div>
+
+        <!-- Banner thông báo bộ lọc đang áp dụng (hiển thị khi có URL params) -->
+        <div id="filterNotice" class="filter-notice" style="display:none;"></div>
+
+        <!-- Thống kê kết quả -->
+        <div class="result-bar">
+            <span id="resultCount" class="result-count">Đang tải...</span>
+        </div>
+
+        <!-- ==================== LƯỚI SẢN PHẨM ==================== -->
+        <div id="productGrid" class="product-grid">
+            <!-- Sẽ được render bởi JavaScript -->
+        </div>
+
+        <!-- Thông báo không tìm thấy sản phẩm -->
+        <div id="emptyState" class="empty-state" style="display:none;">
+            <div class="empty-icon">😢</div>
+            <h3>Không tìm thấy sản phẩm nào</h3>
+            <p>Thử thay đổi từ khóa hoặc bộ lọc của bạn.</p>
+            <button id="emptyReset" class="btn-reset">🔄 Xóa bộ lọc</button>
+        </div>
+
+        <!-- ==================== PHÂN TRANG ==================== -->
+        <div id="pagination" class="pagination">
+            <!-- Sẽ được render bởi JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 KidToy Land. Tất cả quyền được bảo lưu. | Thiết kế với ❤️ dành cho các bé yêu</p>
+        </div>
+    </footer>
+
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="products.js"></script>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div id="authOverlay" class="auth-overlay">
+        <div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <div class="auth-modal-bar"></div>
+            <div class="auth-modal-body">
+                <button id="authClose" class="auth-close" aria-label="Đóng">✕</button>
+
+                <!-- ===== FORM ĐĂNG NHẬP ===== -->
+                <form id="authLoginForm" class="auth-form" novalidate>
+                    <h2 class="auth-modal-title" id="authModalTitle">🔑 Đăng nhập</h2>
+                    <p class="auth-modal-sub">Chào mừng bạn quay lại KidToy Land!</p>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="loginUsername">Username hoặc Email</label>
+                        <input id="loginUsername" name="loginUsername" type="text"
+                               class="auth-input" placeholder="Nhập username hoặc email..."
+                               autocomplete="username" data-err="loginUsernameErr">
+                        <span id="loginUsernameErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="loginPassword">Mật khẩu</label>
+                        <input id="loginPassword" name="loginPassword" type="password"
+                               class="auth-input" placeholder="Nhập mật khẩu..."
+                               autocomplete="current-password" data-err="loginPasswordErr">
+                        <span id="loginPasswordErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div id="loginAlert" class="auth-alert"></div>
+
+                    <button type="submit" class="auth-submit">Đăng nhập</button>
+
+                    <p class="auth-switch">Chưa có tài khoản? <a id="toRegister" href="#">Đăng ký ngay</a></p>
+                </form>
+
+                <!-- ===== FORM ĐĂNG KÝ ===== -->
+                <form id="authRegForm" class="auth-form" novalidate>
+                    <h2 class="auth-modal-title">✨ Đăng ký</h2>
+                    <p class="auth-modal-sub">Tạo tài khoản để trải nghiệm mua sắm tốt hơn!</p>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regUsername">Username</label>
+                        <input id="regUsername" name="regUsername" type="text"
+                               class="auth-input" placeholder="3–20 ký tự, chữ/số/gạch dưới..."
+                               autocomplete="username" data-err="regUsernameErr">
+                        <span id="regUsernameErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regEmail">Email</label>
+                        <input id="regEmail" name="regEmail" type="email"
+                               class="auth-input" placeholder="example@email.com"
+                               autocomplete="email" data-err="regEmailErr">
+                        <span id="regEmailErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regPassword">Mật khẩu</label>
+                        <input id="regPassword" name="regPassword" type="password"
+                               class="auth-input" placeholder="Ít nhất 6 ký tự..."
+                               autocomplete="new-password" data-err="regPasswordErr">
+                        <span id="regPasswordErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label class="auth-label" for="regConfirm">Xác nhận mật khẩu</label>
+                        <input id="regConfirm" name="regConfirm" type="password"
+                               class="auth-input" placeholder="Nhập lại mật khẩu..."
+                               autocomplete="new-password" data-err="regConfirmErr">
+                        <span id="regConfirmErr" class="auth-error-msg"></span>
+                    </div>
+
+                    <div id="regAlert" class="auth-alert"></div>
+
+                    <button type="submit" class="auth-submit">Đăng ký</button>
+
+                    <p class="auth-switch">Đã có tài khoản? <a id="toLogin" href="#">Đăng nhập</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+
+    <!-- ==================== CART MODAL ==================== -->
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🛒 Giỏ hàng của bạn</h2>
+                <button id="cartClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="cartBody" class="cart-body"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Tổng cộng:</span>
+                    <strong id="cartTotal">0₫</strong>
+                </div>
+                <button id="btnCheckout" class="btn-checkout" disabled>💳 Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RECEIPT MODAL ==================== -->
+    <div id="receiptOverlay" class="cart-overlay">
+        <div class="cart-modal receipt-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🧾 Biên lai thanh toán</h2>
+                <button id="receiptClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="receiptBody" class="receipt-body"></div>
+            <div class="cart-footer">
+                <button id="btnCloseReceipt" class="btn-checkout btn-success">✓ Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN ADD PRODUCT MODAL ==================== -->
+    <div id="adminOverlay" class="cart-overlay">
+        <div class="cart-modal admin-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">➕ Thêm sản phẩm mới</h2>
+                <button id="adminClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div class="cart-modal-body-scroll">
+                <form id="adminForm" class="admin-form" novalidate>
+                    <div class="auth-field">
+                        <label class="auth-label" for="adminProdName">Tên sản phẩm</label>
+                        <input id="adminProdName" type="text" class="auth-input"
+                               placeholder="Nhập tên sản phẩm..." data-err="adminNameErr">
+                        <span id="adminNameErr" class="admin-err-msg"></span>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="adminProdPrice">Giá (VNĐ)</label>
+                        <input id="adminProdPrice" type="number" class="auth-input"
+                               placeholder="Ví dụ: 350000" min="1" data-err="adminPriceErr">
+                        <span id="adminPriceErr" class="admin-err-msg"></span>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="adminProdCat">Danh mục</label>
+                        <select id="adminProdCat" class="auth-input" data-err="adminCatErr">
+                            <option value="">-- Chọn danh mục --</option>
+                            <option value="giao_duc">📚 Giáo dục</option>
+                            <option value="van_dong">⚽ Vận động</option>
+                            <option value="lap_rap">🧩 Lắp ráp</option>
+                            <option value="dieu_khien">🚗 Điều khiển</option>
+                            <option value="thu_bong">🐻 Thú bông</option>
+                        </select>
+                        <span id="adminCatErr" class="admin-err-msg"></span>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="adminProdImg">URL Ảnh</label>
+                        <input id="adminProdImg" type="url" class="auth-input"
+                               placeholder="https://..." data-err="adminImgErr">
+                        <span id="adminImgErr" class="admin-err-msg"></span>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="adminProdDesc">Mô tả</label>
+                        <textarea id="adminProdDesc" class="auth-input auth-textarea" rows="3"
+                                  placeholder="Nhập mô tả sản phẩm..."></textarea>
+                    </div>
+                    <div class="admin-form-row">
+                        <div class="auth-field">
+                            <label class="auth-label" for="adminProdDiscount">Giảm giá (%)</label>
+                            <input id="adminProdDiscount" type="number" class="auth-input"
+                                   placeholder="0" min="0" max="100" value="0">
+                        </div>
+                        <div class="auth-field">
+                            <label class="auth-label" for="adminProdStock">Số lượng tồn kho</label>
+                            <input id="adminProdStock" type="number" class="auth-input"
+                                   placeholder="0" min="0" value="0" data-err="adminStockErr">
+                            <span id="adminStockErr" class="admin-err-msg"></span>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label">Trạng thái (tự động)</label>
+                        <div id="adminStockStatusDisplay" class="stock-status-display">✅ Còn hàng</div>
+                    </div>
+                    <div id="adminAlert" class="auth-alert"></div>
+                    <button type="submit" class="auth-submit">➕ Thêm sản phẩm</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN EDIT PRODUCT MODAL ==================== -->
+    <div id="editOverlay" class="cart-overlay">
+        <div class="cart-modal admin-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">✏️ Sửa sản phẩm</h2>
+                <button id="editClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div class="cart-modal-body-scroll">
+                <form id="editForm" class="admin-form" novalidate>
+                    <input type="hidden" id="editProdId">
+                    <div class="auth-field">
+                        <label class="auth-label" for="editProdName">Tên sản phẩm</label>
+                        <input id="editProdName" type="text" class="auth-input" placeholder="Nhập tên sản phẩm...">
+                        <span id="editNameErr" class="admin-err-msg"></span>
+                    </div>
+                    <div class="admin-form-row">
+                        <div class="auth-field">
+                            <label class="auth-label" for="editProdPrice">Giá (VNĐ)</label>
+                            <input id="editProdPrice" type="number" class="auth-input" placeholder="Ví dụ: 350000" min="1">
+                            <span id="editPriceErr" class="admin-err-msg"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label class="auth-label" for="editProdDiscount">Giảm giá (%)</label>
+                            <input id="editProdDiscount" type="number" class="auth-input" placeholder="0" min="0" max="100">
+                        </div>
+                    </div>
+                    <div class="admin-form-row">
+                        <div class="auth-field">
+                            <label class="auth-label" for="editProdStock">Số lượng tồn kho</label>
+                            <input id="editProdStock" type="number" class="auth-input" placeholder="0" min="0">
+                            <span id="editStockErr" class="admin-err-msg"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label class="auth-label">Trạng thái (tự động)</label>
+                            <div id="editStockStatus" class="stock-status-display">--</div>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="editProdCat">Danh mục</label>
+                        <select id="editProdCat" class="auth-input">
+                            <option value="">-- Chọn danh mục --</option>
+                            <option value="giao_duc">📚 Giáo dục</option>
+                            <option value="van_dong">⚽ Vận động</option>
+                            <option value="lap_rap">🧩 Lắp ráp</option>
+                            <option value="dieu_khien">🚗 Điều khiển</option>
+                            <option value="thu_bong">🐻 Thú bông</option>
+                        </select>
+                        <span id="editCatErr" class="admin-err-msg"></span>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="editProdImg">URL Ảnh</label>
+                        <input id="editProdImg" type="url" class="auth-input" placeholder="https://...">
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="editProdDesc">Mô tả</label>
+                        <textarea id="editProdDesc" class="auth-input auth-textarea" rows="3"
+                                  placeholder="Nhập mô tả sản phẩm..."></textarea>
+                    </div>
+                    <div id="editAlert" class="auth-alert"></div>
+                    <button type="submit" class="auth-submit">💾 Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== COUPON MANAGEMENT MODAL ==================== -->
+    <div id="couponOverlay" class="cart-overlay">
+        <div class="cart-modal admin-modal">
+            <div class="cart-modal-bar"></div>
+            <div class="cart-modal-header">
+                <h2 class="cart-modal-title">🎟️ Quản lý mã giảm giá</h2>
+                <button id="couponClose" class="cart-close" aria-label="Đóng">✕</button>
+            </div>
+            <div class="cart-modal-body-scroll">
+                <div id="couponList" class="coupon-list"></div>
+
+                <hr class="coupon-divider">
+
+                <h3 class="coupon-form-title">➕ Tạo mã mới</h3>
+                <form id="couponForm" class="admin-form" novalidate>
+                    <div class="admin-form-row">
+                        <div class="auth-field">
+                            <label class="auth-label" for="couponCode">Mã code</label>
+                            <input id="couponCode" type="text" class="auth-input"
+                                   placeholder="VD: SALE10" maxlength="20"
+                                   style="text-transform:uppercase">
+                        </div>
+                        <div class="auth-field">
+                            <label class="auth-label" for="couponDiscount">Giảm (%)</label>
+                            <input id="couponDiscount" type="number" class="auth-input"
+                                   placeholder="10" min="1" max="100">
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label class="auth-label" for="couponMinOrder">Đơn tối thiểu (VNĐ, 0 = không giới hạn)</label>
+                        <input id="couponMinOrder" type="number" class="auth-input"
+                               placeholder="0" min="0" value="0">
+                    </div>
+                    <div id="couponAlert" class="auth-alert"></div>
+                    <button type="submit" class="auth-submit">➕ Tạo mã giảm giá</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="transitions.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!-- 
+    Trang tạm để sinh icon PWA dùng Canvas API.
+    Mở file này trên trình duyệt, click nút để download 2 icon.
+    Sau đó lưu vào thư mục icons/.
+    Hoặc dùng bất kỳ icon generator nào.
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Generate PWA Icons</title>
+<style>
+    body { font-family: sans-serif; padding: 40px; text-align: center; background: #f5f5f5; }
+    canvas { border: 1px solid #ccc; margin: 10px; border-radius: 20px; }
+    button { padding: 12px 28px; font-size: 1rem; margin: 10px; cursor: pointer; border-radius: 10px; border: none; background: #ff6b9d; color: #fff; font-weight: 700; }
+    button:hover { background: #e8527a; }
+    h2 { color: #2d3436; }
+    .note { color: #636e72; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h2>🧸 KidToy Land - PWA Icon Generator</h2>
+<p>Nhấn nút bên dưới để tự động tải icon 192×192 và 512×512</p>
+<br>
+<canvas id="c192" width="192" height="192"></canvas>
+<canvas id="c512" width="512" height="512"></canvas>
+<br><br>
+<button onclick="downloadAll()">⬇️ Tải tất cả icon</button>
+<p class="note">Sau khi tải, đặt file vào thư mục <strong>icons/</strong></p>
+
+<script>
+function drawIcon(canvas) {
+    var s = canvas.width;
+    var ctx = canvas.getContext("2d");
+
+    /* Nền hồng gradient tròn */
+    var grad = ctx.createRadialGradient(s*0.5, s*0.4, s*0.1, s*0.5, s*0.5, s*0.6);
+    grad.addColorStop(0, "#ff8fab");
+    grad.addColorStop(1, "#ff6b9d");
+
+    /* Bo tròn nền */
+    var r = s * 0.18;
+    ctx.beginPath();
+    ctx.moveTo(r, 0);
+    ctx.lineTo(s - r, 0);
+    ctx.quadraticCurveTo(s, 0, s, r);
+    ctx.lineTo(s, s - r);
+    ctx.quadraticCurveTo(s, s, s - r, s);
+    ctx.lineTo(r, s);
+    ctx.quadraticCurveTo(0, s, 0, s - r);
+    ctx.lineTo(0, r);
+    ctx.quadraticCurveTo(0, 0, r, 0);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    /* Bóng nhẹ */
+    ctx.shadowColor = "rgba(0,0,0,0.15)";
+    ctx.shadowBlur = s * 0.04;
+    ctx.shadowOffsetY = s * 0.02;
+
+    /* Emoji gấu bông */
+    ctx.font = (s * 0.45) + "px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("🧸", s * 0.5, s * 0.42);
+
+    /* Reset shadow */
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    /* Text "KidToy" */
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold " + (s * 0.11) + "px 'Segoe UI', sans-serif";
+    ctx.fillText("KidToy", s * 0.5, s * 0.76);
+
+    /* Text "Land" nhỏ hơn */
+    ctx.font = "bold " + (s * 0.07) + "px 'Segoe UI', sans-serif";
+    ctx.fillStyle = "#ffe0ef";
+    ctx.fillText("Land", s * 0.5, s * 0.87);
+}
+
+function downloadCanvas(canvas, filename) {
+    var link = document.createElement("a");
+    link.download = filename;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+}
+
+function downloadAll() {
+    downloadCanvas(document.getElementById("c192"), "icon-192.png");
+    setTimeout(function() {
+        downloadCanvas(document.getElementById("c512"), "icon-512.png");
+    }, 500);
+}
+
+/* Vẽ ngay khi load */
+drawIcon(document.getElementById("c192"));
+drawIcon(document.getElementById("c512"));
+</script>
+</body>
+</html>
